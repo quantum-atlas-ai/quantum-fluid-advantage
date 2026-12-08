@@ -1,0 +1,17 @@
+QuantumFluidAdvantage
+Copyright 2026 Qatlib Contributors.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The Lean sources in this repository were exported as a clean snapshot from a
+private repository of the QuantumAtlas open-question research line. The export
+changed module paths and namespace prefixes only; the proofs are unchanged.
+
+Source: commit 5a991d379e4d4189403be8da62ab644d4b4c9f1a of the QuantumAtlas
+open-question research repository.
+
+Changes: the namespace prefix QatlibOpenQuestions.OpenQuestions became
+QuantumFluidAdvantage, and QatlibOpenQuestionsTests became
+QuantumFluidAdvantageTests. Internal research-tracking labels were removed
+from the file headers. verification/QuantumFluidAdvantageTests/AxiomAudit.lean
+is new.
