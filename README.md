@@ -2,14 +2,18 @@
 
 [![CI](https://github.com/quantum-atlas-ai/quantum-fluid-advantage/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/quantum-atlas-ai/quantum-fluid-advantage/actions/workflows/ci.yml?query=branch%3Amain)
 [![Lean](https://img.shields.io/badge/lean-v4.35.0-17665b)](./lean-toolchain)
-[![Mathlib](https://img.shields.io/badge/mathlib-v4.35.0-17665b)](https://github.com/leanprover-community/mathlib4/tree/v4.35.0)
+[![Qatlib](https://img.shields.io/badge/qatlib-724710d0e-17665b)](https://github.com/quantum-atlas-ai/qatlib/commit/724710d0eb110c0f5c28c9e1efa3a9e8f2c251d7)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](./LICENSE)
 
 [English](README.en.md)
 
-量子流体优势研究线的 Lean 4 形式化：流体物理观测量的查询复杂度界、延时格子 Boltzmann 矩读出的量子–经典存储分离，以及 Navier–Stokes 同伦 lift 的离散审计证书。本仓放 Lean 代码和一份简要的[形式化笔记](docs/formalization.md)；研究记录、证明草稿与论文另行维护。
+量子流体优势研究线的 Lean 4 形式化：流体物理观测量的查询复杂度界、延时格子 Boltzmann 矩读出的量子–经典存储分离，以及一组格子流体读出问题到求阶问题的端到端归约。本仓放 Lean 代码和一份简要的[形式化笔记](docs/formalization.md)；研究记录、证明草稿与论文另行维护。
 
 ## 内容
+
+### 库 `QuantumFluidAdvantage`
+
+面向模型的界，只依赖 Mathlib。
 
 | 主题 | 模块 | 已形式化的结果 |
 | --- | --- | --- |
@@ -19,24 +23,40 @@
 | 延时格子 Boltzmann 矩测量的单遍存储 | `QuantumFluidAdvantage.DelayedLatticeMemory` | 周期 D1Q2 延后奇偶测量的动力学、相位制备与平方根经典草图，以及量子–经典存储分离 |
 | 量子兼容 Navier–Stokes lift 的收缩认证 | `QuantumFluidAdvantage.NSHamLiftContractionCost.CentralLeibnizDefect` | 四点中心差分 Leibniz 缺陷的精确有理见证 |
 
-各模块已核验的结论见[形式化笔记](docs/formalization.md)。
+### 库 `DraftFlow`
+
+从流体可观测量到求阶问题的端到端归约。库内只有 `MixedBorn` 和 `PhaseWindow` 两个模块引入 Qatlib，其余只依赖 Mathlib。
+
+| 主题 | 模块 |
+| --- | --- |
+| 三步 D2Q9 的涡旋间距 | `Lattice`、`Tiles`、`Vortex`、`VortexCertificate`、`PhysicalSpacing`、`Period`、`VortexReadout`、`MixedBorn`、`Amplification`、`CappedReadout`、`KnownLag`、`EndToEnd` |
+| 可压缩 Euler 剪切输运 | `Transport`、`Reduction` |
+| 双族混频压力 | `Acoustic`、`PressureWindow`、`SumFrequency` |
+| Navier–Stokes 频箱 | `Spectrum`、`Laws`、`PhaseWindow` |
+| 单遍延时读出与串行链路 | `Stream`、`DelayedCorrelation` |
+| 双壁剪切冲量 | `Shear`、`Modes`、`Faces`、`Impulse`、`WallReadout` |
+| Carleman 重标的成本下界 | `Scaling` |
+| 各组共用的模幂命中计数与倒数舍入解码 | `Scalar` |
+
+各模块已核验的结论、尚未形式化的部分和外部引用见[形式化笔记](docs/formalization.md)。
 
 ## 构建
 
 安装 [Elan](https://github.com/leanprover/elan)，在仓库根目录执行：
 
 ```sh
-lake exe cache get
+lake exe get_cache
 lake build
 ```
 
-`lake exe cache get` 按 `lake-manifest.json` 锁定的提交取回 Mathlib 的预编译产物。
+`lake exe get_cache` 来自 Qatlib，按 `lake-manifest.json` 锁定的提交取回 Mathlib、Physlib 和 Qatlib 的预编译产物。
 
-`lake build` 编译库 `QuantumFluidAdvantage` 和 `verification/` 下的严格消费者。两个目标都以 `warningAsError = true` 编译。`AxiomAudit` 在编译期检查库内每条定理的公理依赖，只允许 `propext`、`Classical.choice` 和 `Quot.sound`。
+`lake build` 编译库 `QuantumFluidAdvantage`、库 `DraftFlow` 和 `verification/` 下的严格消费者。三个目标都以 `warningAsError = true` 编译。`AxiomAudit` 在编译期检查库内每条定理的公理依赖，只允许 `propext`、`Classical.choice` 和 `Quot.sound`。
 
 ## 依赖
 
-只依赖 [Mathlib](https://github.com/leanprover-community/mathlib4)，版本与提交由 `lake-manifest.json` 锁定；Lean 为 `v4.35.0`。
+- [Qatlib](https://github.com/quantum-atlas-ai/qatlib)。提交由 `lake-manifest.json` 锁定；升级时改 `lakefile.toml` 的 `rev`，依次运行 `lake update Qatlib` 和 `lake exe get_cache`。
+- Mathlib 与 Lean `v4.35.0` 随 Qatlib 的锁定传递进来。
 
 ## 许可与来源
 
