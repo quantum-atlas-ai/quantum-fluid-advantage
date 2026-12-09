@@ -22,7 +22,6 @@
 | 黏性 Navier–Stokes 流跨频谱分辨率的查询复杂度 | `QuantumFluidAdvantage.BinnedSpectrumQueries` | 中间分辨率频箱的方向表上界 |
 | 延时格子 Boltzmann 矩测量的单遍存储 | `QuantumFluidAdvantage.DelayedLatticeMemory` | 周期 D1Q2 延后奇偶测量的动力学、相位制备与平方根经典草图，以及量子–经典存储分离 |
 | 量子兼容 Navier–Stokes lift 的收缩认证 | `QuantumFluidAdvantage.NSHamLiftContractionCost.CentralLeibnizDefect` | 四点中心差分 Leibniz 缺陷的精确有理见证 |
-
 | 非线性流体框架的单拷贝信道阻碍 | `QuantumFluidAdvantage.NonlinearQuantumFluidFramework` | 有限 Gram 见证接到迹距离收缩：公开 `QuantumChannel` 接口中没有任何信道能把两个固定输入纯态映到指定目标 |
 | 可计算 Clebsch 规范 | `QuantumFluidAdvantage.ClebschComputableGauge` | 谱相位与有界压缩调用的控制、取向与计数 |
 | 结构化 Clebsch 制备 | `QuantumFluidAdvantage.StructuredClebschPreparation` | 原 Clebsch 核轴的正则法向坐标源 `E(z)=(1-exp(-z))/z` 的连续延拓与极坐标散度表达式 |
