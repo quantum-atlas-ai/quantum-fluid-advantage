@@ -3,15 +3,29 @@ Copyright 2026 Qatlib Contributors.
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
-The Lean sources in this repository were exported as a clean snapshot from a
-private repository of the QuantumAtlas open-question research line. The export
-changed module paths and namespace prefixes only; the proofs are unchanged.
+The Lean sources in this repository were exported as clean snapshots from two
+private repositories of the quantum fluid advantage research line. The export
+changed module paths, namespace prefixes and imports only; the proofs are
+unchanged.
 
-Source: commit 5a991d379e4d4189403be8da62ab644d4b4c9f1a of the QuantumAtlas
-open-question research repository.
+1. Library QuantumFluidAdvantage and the strict consumers under verification/.
 
-Changes: the namespace prefix QatlibOpenQuestions.OpenQuestions became
-QuantumFluidAdvantage, and QatlibOpenQuestionsTests became
-QuantumFluidAdvantageTests. Internal research-tracking labels were removed
-from the file headers. verification/QuantumFluidAdvantageTests/AxiomAudit.lean
-is new.
+   Source: commit 5a991d379e4d4189403be8da62ab644d4b4c9f1a of the QuantumAtlas
+   open-question research repository.
+
+   Changes: the namespace prefix QatlibOpenQuestions.OpenQuestions became
+   QuantumFluidAdvantage, and QatlibOpenQuestionsTests became
+   QuantumFluidAdvantageTests. Internal research-tracking labels were removed
+   from the file headers. verification/QuantumFluidAdvantageTests/AxiomAudit.lean
+   is new.
+
+2. Library DraftFlow.
+
+   Source: commit bcd6dab049c19f7ce4955339866843336b18669c of the quantum fluid
+   advantage research archive, directory draft-end-to-end/formal/DraftFlow/.
+
+   Changes: DraftFlow/Stream.lean imports
+   QuantumFluidAdvantage.DelayedLatticeMemory.Separation from this repository
+   instead of a source file of the first repository above, and the two `open`
+   commands in DraftFlow/Stream.lean and DraftFlow/DelayedCorrelation.lean use
+   the new namespace.

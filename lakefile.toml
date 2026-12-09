@@ -10,7 +10,7 @@ keywords = [
   "lattice-boltzmann",
   "query-complexity",
 ]
-defaultTargets = ["QuantumFluidAdvantage", "QuantumFluidAdvantageTests"]
+defaultTargets = ["QuantumFluidAdvantage", "DraftFlow", "QuantumFluidAdvantageTests"]
 platformIndependent = true
 allowNonModules = true
 
@@ -18,13 +18,18 @@ allowNonModules = true
 autoImplicit = false
 
 [[require]]
-name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "v4.35.0"
+name = "Qatlib"
+git = "https://github.com/quantum-atlas-ai/qatlib.git"
+rev = "724710d0eb110c0f5c28c9e1efa3a9e8f2c251d7"
 
 [[lean_lib]]
 name = "QuantumFluidAdvantage"
 globs = ["QuantumFluidAdvantage", "QuantumFluidAdvantage.+"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "DraftFlow"
+globs = ["DraftFlow.+"]
 leanOptions = { warningAsError = true }
 
 [[lean_lib]]

@@ -1,4 +1,34 @@
 import QuantumFluidAdvantage
+import DraftFlow.Acoustic
+import DraftFlow.Amplification
+import DraftFlow.CappedReadout
+import DraftFlow.DelayedCorrelation
+import DraftFlow.EndToEnd
+import DraftFlow.Faces
+import DraftFlow.Impulse
+import DraftFlow.KnownLag
+import DraftFlow.Lattice
+import DraftFlow.Laws
+import DraftFlow.MixedBorn
+import DraftFlow.Modes
+import DraftFlow.Period
+import DraftFlow.PhaseWindow
+import DraftFlow.PhysicalSpacing
+import DraftFlow.PressureWindow
+import DraftFlow.Reduction
+import DraftFlow.Scalar
+import DraftFlow.Scaling
+import DraftFlow.Shear
+import DraftFlow.Spectrum
+import DraftFlow.Stream
+import DraftFlow.SumFrequency
+import DraftFlow.Tiles
+import DraftFlow.Transport
+import DraftFlow.Vortex
+import DraftFlow.VortexCertificate
+import DraftFlow.VortexReadout
+import DraftFlow.WallReadout
+import Lean.Util.CollectAxioms
 
 /-!
 # Compile-time axiom audit for every theorem in the library
@@ -11,7 +41,7 @@ run_cmd
   let env ← Lean.getEnv
   let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
   let prefixes : List Lean.Name :=
-    [`QuantumFluidAdvantage, `NSHamLiftCentralLeibniz]
+    [`QuantumFluidAdvantage, `DraftFlow, `NSHamLiftCentralLeibniz]
   let mut audited : Nat := 0
   for (name, info) in env.constants.toList do
     if prefixes.any (·.isPrefixOf name) then
