@@ -62,6 +62,10 @@ lake build
 
 `lake build` compiles the library `QuantumFluidAdvantage`, the library `DraftFlow` and the strict consumers under `verification/`. All three targets compile with `warningAsError = true`. `AxiomAudit` checks at compile time that every theorem in the libraries depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
+## Optional remote verification
+
+For a small, complete module closure, [Qatlib Lean Verification](https://lean-lsp.qatlas.chenzhaoyun.com) can run a remote build and independent axiom audit. Follow the [shared guide](https://github.com/quantum-atlas-ai/qatlib-tools/blob/main/docs/en/verification.md#remote-verifier) to compare this repository's Qatlib `rev` with the active revision in `/healthz`; submit only when they match. Only `passed` with an actual `AXIOM_AUDIT_OK` diagnostic counts as success. Remote verification does not replace the full build above or this repository's CI.
+
 ## Dependencies
 
 - [Qatlib](https://github.com/quantum-atlas-ai/qatlib). The revision is locked in `lake-manifest.json`. To upgrade, change `rev` in `lakefile.toml`, then run `lake update Qatlib` followed by `lake exe get_cache`.
