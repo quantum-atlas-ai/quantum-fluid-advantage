@@ -22,7 +22,6 @@ Model-facing bounds. It depends on Mathlib only.
 | Query complexity across spectral resolutions in viscous Navier–Stokes flow | `QuantumFluidAdvantage.BinnedSpectrumQueries` | A direction-list bound for intermediate-resolution bins |
 | One-pass memory for a delayed-time lattice Boltzmann moment measurement | `QuantumFluidAdvantage.DelayedLatticeMemory` | Periodic D1Q2 dynamics of the delayed parity measurement, phase preparation, the square-root classical sketch, and the memory separation |
 | Certified contraction for quantum-compatible Navier–Stokes lifts | `QuantumFluidAdvantage.NSHamLiftContractionCost.CentralLeibnizDefect` | An exact rational witness of the four-point central-difference Leibniz defect |
-
 | NonlinearQuantumFluidFramework | `QuantumFluidAdvantage.NonlinearQuantumFluidFramework` | Finite Gram witnesses connected to trace-distance contraction: no channel of the public `QuantumChannel` interface maps the two fixed input pure states to the requested target |
 | ClebschComputableGauge | `QuantumFluidAdvantage.ClebschComputableGauge` | Spectral phase and the control, orientation and counting of paid bound-compression calls |
 | StructuredClebschPreparation | `QuantumFluidAdvantage.StructuredClebschPreparation` | Continuous extension of the regular normal-coordinate source `E(z)=(1-exp(-z))/z` at the original Clebsch core axis and its polar divergence expression |
