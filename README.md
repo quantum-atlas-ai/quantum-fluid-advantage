@@ -23,6 +23,15 @@
 | 延时格子 Boltzmann 矩测量的单遍存储 | `QuantumFluidAdvantage.DelayedLatticeMemory` | 周期 D1Q2 延后奇偶测量的动力学、相位制备与平方根经典草图，以及量子–经典存储分离 |
 | 量子兼容 Navier–Stokes lift 的收缩认证 | `QuantumFluidAdvantage.NSHamLiftContractionCost.CentralLeibnizDefect` | 四点中心差分 Leibniz 缺陷的精确有理见证 |
 
+| 非线性流体框架的单拷贝信道阻碍 | `QuantumFluidAdvantage.NonlinearQuantumFluidFramework` | 有限 Gram 见证接到迹距离收缩：公开 `QuantumChannel` 接口中没有任何信道能把两个固定输入纯态映到指定目标 |
+| 可计算 Clebsch 规范 | `QuantumFluidAdvantage.ClebschComputableGauge` | 谱相位与有界压缩调用的控制、取向与计数 |
+| 结构化 Clebsch 制备 | `QuantumFluidAdvantage.StructuredClebschPreparation` | 原 Clebsch 核轴的正则法向坐标源 `E(z)=(1-exp(-z))/z` 的连续延拓与极坐标散度表达式 |
+| WCSPH 动态邻居观测量 | `QuantumFluidAdvantage.WcsphDynamicNeighborObservable` | 有限层耦合的尖锐方差、Motif 与 Round3 证书 |
+| QLBM Carleman 守恒边界 | `QuantumFluidAdvantage.QLBMCarlemanConservationBoundary` | 双列 D2Q9 信道与局部 BGK 碰撞的几何、张量与见证 |
+| 熵格子 Boltzmann | `QuantumFluidAdvantage.EntropicLBM` | 精确公分母坐标下的流密度带界与 Round3 证书 |
+| MHD 向量预条件 | `QuantumFluidAdvantage.MhdVectorQuantumPreconditioning` | 局部逆与非谐读出的 Round3 算术证书 |
+| 壁面通量量子权重构造 | `QuantumFluidAdvantage.WallFluxQuantumWeightConstruction` | 可逆 XOR 读入后测量缓存的均匀认证、相干与弱形式证书 |
+
 ### 库 `DraftFlow`
 
 从流体可观测量到求阶问题的端到端归约。库内只有 `MixedBorn` 和 `PhaseWindow` 两个模块引入 Qatlib，其余只依赖 Mathlib。

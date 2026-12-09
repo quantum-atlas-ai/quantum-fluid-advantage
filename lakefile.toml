@@ -25,7 +25,6 @@ rev = "724710d0eb110c0f5c28c9e1efa3a9e8f2c251d7"
 [[lean_lib]]
 name = "QuantumFluidAdvantage"
 globs = ["QuantumFluidAdvantage", "QuantumFluidAdvantage.+"]
-leanOptions = { warningAsError = true }
 
 [[lean_lib]]
 name = "DraftFlow"

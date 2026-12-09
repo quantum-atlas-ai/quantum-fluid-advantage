@@ -88,3 +88,18 @@ Walsh 掩码平均与 Farey 分数分离（`Spectrum`）；实际 Fourier 功率
 Peng 等人在独立的 Coq/SQIR 工具链中验证了 Shor 分解程序，并为求阶量子组件建立正确性及门数界。这一外部成果支持可用的门模型原语，见 [A Formally Certified End-to-End Implementation of Shor's Factorization Algorithm](https://arxiv.org/abs/2204.07112)。
 
 两个模块使用公开库 [Qatlib](https://github.com/quantum-atlas-ai/qatlib)：`MixedBorn` 引入 `Qatlib.Concepts.PeriodSampling.OrderRecovery.PairLCMOrderRecovery`，`PhaseWindow` 引入 `Qatlib.Concepts.AmplitudeCore.PhaseEstimation.Theorem11Quan`。库内其余模块只依赖 Mathlib。Qatlib 的锁定提交见 `lake-manifest.json`。
+
+## 第二批：流体相邻的八个单元（2026-12-09）
+
+来源提交 `9772dec4e1b04cf91ce2410cd2d92e7f641b6741`，导出只改模块路径与命名空间前缀，删去 21 个模块文件头的研究问题标签行，并把一处注释里的内部 PR 编号改为中性表述。各单元的范围：
+
+- `NonlinearQuantumFluidFramework`（3 个模块）：把有限 Gram 见证接到有限维信道的迹距离收缩定理，证明公开 `QuantumChannel` 接口中没有任何信道能把两个固定输入纯态映到指定目标（确定性的单拷贝阻碍）。这是信道不可能性结论，不是查询下界。
+- `ClebschComputableGauge`（4 个模块）：`SpectralPhase` 与 `PaidBoundCompression{Calls,Control,Orientation}`，谱相位与有界压缩调用的控制、取向与计数。
+- `StructuredClebschPreparation`（3 个模块）：`CoreSource` 证明 `E(z)=(1-exp(-z))/z` 在 `E(0)=1` 处是真正的连续延拓、其缩放值等于实际的 `1-exp(-z)`，以及极坐标散度表达式与笛卡尔法向表达式一致；另有原生非周期性与原生分离两个模块。
+- `WcsphDynamicNeighborObservable`（3 个模块）：有限层耦合的尖锐方差（`Coupling`）、`Motif` 与 `Round3` 证书。
+- `QLBMCarlemanConservationBoundary`（4 个模块）：双列 D2Q9 信道与局部 BGK 碰撞的 `Channel`、`Geometry`、`Tensor`、`Witness`。
+- `EntropicLBM`（2 个模块）：精确公分母坐标下的流密度带界（`ELBMDensityBand`）与 `ELBMRound3` 证书。
+- `MhdVectorQuantumPreconditioning`（2 个模块）：局部逆与非谐读出的 Round3 算术证书；三条声明 `calibrated_bit_sum`、`transverse_response`、`local_inverse_obstruction` 同时在 `QcfdStageAxiomAudit` 中逐条核对公理闭包。
+- `WallFluxQuantumWeightConstruction`（5 个模块）：可逆 XOR 读入公开地址后测量缓存的均匀认证，含 `WallFlux{,Certificate,Coherent,Query,Weak}` 五种形式；正确性与两条下界共用同一合法输出谓词。
+
+`verification/QuantumFluidAdvantageTests/QcfdStageAxiomAudit.lean` 只保留本线 Mhd 单元的三条声明；其余声明与其 import 仍留在源仓，供科学计算主线使用。`AxiomAudit.lean` 的审计前缀另加 `QuantumAlgorithmOpenQuestion`、`PaidBoundCompression`、`D2Q9`、`Geometry`，以覆盖这批模块实际使用的声明命名空间。

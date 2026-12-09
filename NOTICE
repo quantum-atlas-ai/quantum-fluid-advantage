@@ -29,3 +29,35 @@ unchanged.
    instead of a source file of the first repository above, and the two `open`
    commands in DraftFlow/Stream.lean and DraftFlow/DelayedCorrelation.lean use
    the new namespace.
+
+3. Second batch of the fluid-dynamics mainline.
+
+   Source: commit 9772dec4e1b04cf91ce2410cd2d92e7f641b6741 of the QuantumAtlas
+   open-question research repository (the amplitude-search removal pull
+   request). The exported files are byte-identical to their state on that
+   repository's main branch at commit 40d5dca816569cd6c6e2790fc9838f89e0ac1d04.
+
+   Scope: 27 library modules in eight units (NonlinearQuantumFluidFramework,
+   ClebschComputableGauge, StructuredClebschPreparation,
+   WcsphDynamicNeighborObservable, QLBMCarlemanConservationBoundary,
+   EntropicLBM, MhdVectorQuantumPreconditioning,
+   WallFluxQuantumWeightConstruction) and 15 strict consumers.
+
+   Changes:
+   - the namespace prefixes QatlibOpenQuestions.OpenQuestions and
+     QatlibOpenQuestions became QuantumFluidAdvantage, and
+     QatlibOpenQuestionsTests and QatlasOpenQuestionTests became
+     QuantumFluidAdvantageTests; module paths follow the same rule;
+   - the research-tracking line (oq_implements or oq_supports) was removed from
+     21 library modules;
+   - one doc comment that referred to an internal research pull request by its
+     number was reworded neutrally;
+   - verification/QuantumFluidAdvantageTests/QcfdStageAxiomAudit.lean keeps only
+     the three declarations of this research line; the other declarations and
+     the imports they need stay in the source repository;
+   - verification/QuantumFluidAdvantageTests/AxiomAudit.lean additionally audits
+     the declaration namespaces QuantumAlgorithmOpenQuestion,
+     PaidBoundCompression, D2Q9 and Geometry used by these units;
+   - the QuantumFluidAdvantage library target now uses the source repository's
+     Lean options (autoImplicit = false); warningAsError remains enabled for
+     DraftFlow and all strict consumers.
