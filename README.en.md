@@ -23,6 +23,15 @@ Model-facing bounds. It depends on Mathlib only.
 | One-pass memory for a delayed-time lattice Boltzmann moment measurement | `QuantumFluidAdvantage.DelayedLatticeMemory` | Periodic D1Q2 dynamics of the delayed parity measurement, phase preparation, the square-root classical sketch, and the memory separation |
 | Certified contraction for quantum-compatible Navier–Stokes lifts | `QuantumFluidAdvantage.NSHamLiftContractionCost.CentralLeibnizDefect` | An exact rational witness of the four-point central-difference Leibniz defect |
 
+| NonlinearQuantumFluidFramework | `QuantumFluidAdvantage.NonlinearQuantumFluidFramework` | Finite Gram witnesses connected to trace-distance contraction: no channel of the public `QuantumChannel` interface maps the two fixed input pure states to the requested target |
+| ClebschComputableGauge | `QuantumFluidAdvantage.ClebschComputableGauge` | Spectral phase and the control, orientation and counting of paid bound-compression calls |
+| StructuredClebschPreparation | `QuantumFluidAdvantage.StructuredClebschPreparation` | Continuous extension of the regular normal-coordinate source `E(z)=(1-exp(-z))/z` at the original Clebsch core axis and its polar divergence expression |
+| WcsphDynamicNeighborObservable | `QuantumFluidAdvantage.WcsphDynamicNeighborObservable` | Sharp variance of the finite layer coupling, motif and round-3 certificates |
+| QLBMCarlemanConservationBoundary | `QuantumFluidAdvantage.QLBMCarlemanConservationBoundary` | Geometry, tensors and witnesses of the two-column D2Q9 channel and its local BGK collision |
+| EntropicLBM | `QuantumFluidAdvantage.EntropicLBM` | Streamed density-band bounds in exact common-denominator coordinates and round-3 certificates |
+| MhdVectorQuantumPreconditioning | `QuantumFluidAdvantage.MhdVectorQuantumPreconditioning` | Round-3 arithmetic certificates for the local inverse and the nonharmonic readout |
+| WallFluxQuantumWeightConstruction | `QuantumFluidAdvantage.WallFluxQuantumWeightConstruction` | Uniform certification after a reversible XOR read and cache measurement, with coherent and weak forms |
+
 ### Library `DraftFlow`
 
 End-to-end reductions from fluid observables to order finding. Only `MixedBorn` and `PhaseWindow` import Qatlib; every other module depends on Mathlib alone.
@@ -52,6 +61,10 @@ lake build
 `lake exe get_cache` comes from Qatlib. It fetches the prebuilt outputs of Mathlib, Physlib and Qatlib for the revisions locked in `lake-manifest.json`.
 
 `lake build` compiles the library `QuantumFluidAdvantage`, the library `DraftFlow` and the strict consumers under `verification/`. All three targets compile with `warningAsError = true`. `AxiomAudit` checks at compile time that every theorem in the libraries depends only on `propext`, `Classical.choice` and `Quot.sound`.
+
+## Optional remote verification
+
+For a small, complete module closure, [Qatlib Lean Verification](https://lean-lsp.qatlas.chenzhaoyun.com) can run a remote build and independent axiom audit. Follow the [shared guide](https://github.com/quantum-atlas-ai/qatlib-tools/blob/main/docs/en/verification.md#remote-verifier) to compare this repository's Qatlib `rev` with the active revision in `/healthz`; submit only when they match. Only `passed` with an actual `AXIOM_AUDIT_OK` diagnostic counts as success. Remote verification does not replace the full build above or this repository's CI.
 
 ## Dependencies
 
