@@ -75,3 +75,26 @@ unchanged.
    modules so that the compile-time axiom audit covers them. Their doc comments
    cite the supplementary notes of the research line by its working labels
    (S1 to S13); those notes are not part of this repository.
+
+5. QLSCM residual-convergence unit.
+
+   Source: commit 64d8ae580f4649bacbde36f965dcc9f18db15dcf of the QuantumAtlas
+   open-question research repository, a snapshot of its main branch. No build
+   check was made in the source repository; the CI of this repository is the
+   build check.
+
+   Scope: 4 library modules (QuantumFluidAdvantage/QLSCMResidualConvergence.lean
+   and the three modules below QuantumFluidAdvantage/QLSCMResidualConvergence/)
+   and one strict consumer
+   (verification/QuantumFluidAdvantageTests/QLSCMResidualConvergenceRegression.lean).
+
+   Changes:
+   - the namespace prefixes QatlibOpenQuestions.OpenQuestions and
+     QatlibOpenQuestionsTests became QuantumFluidAdvantage and
+     QuantumFluidAdvantageTests; module paths follow the same rule; the
+     declaration namespace QuantumAlgorithm.QLSCMResidualConvergence is kept;
+   - one doc comment that named an internal experiment script was reworded,
+     and the question identifier was dropped from four doc comments;
+   - verification/QuantumFluidAdvantageTests/AxiomAudit.lean additionally audits
+     the declaration namespace QuantumAlgorithm.QLSCMResidualConvergence;
+   - the two root aggregate files list the new modules.
