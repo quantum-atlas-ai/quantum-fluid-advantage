@@ -51,11 +51,11 @@
 
 ### 2.3 双族混频压力
 
-四次有限幅度压力的奇偶组合精确为 `−Dxy/4`，平顶薄管平均恢复阶（`Acoustic`）。异频情形的三余弦整周期投影精确为 `1/2`（`PressureWindow`）。在给定特征线幅值误差界下，归一化和频系数距 `−1/4` 至多 `156/4096`（`SumFrequency`）。
+四次有限幅度压力的奇偶组合精确为 `−Dxy/4`，平顶薄管平均恢复阶（`Acoustic`）。异频情形的三余弦整周期投影精确为 `1/2`（`PressureWindow`）。在给定特征线幅值误差界下，归一化和频系数距 `−1/4` 至多 `156/4096`（`SumFrequency`）。两步 Cauchy–Schwarz 给出矩包络：权重非负且四阶矩不超过二阶矩平方的 3 倍时，二阶矩不超过一阶矩平方的 3 倍（`first_moment_bound`）；每行至多 `D` 个系数、各行系数的平方和等于该行的二阶矩、每个采样点上各行的绝对值之和不超过 `b` 时，系数绝对值的总和不超过 `√(3D)·b`（`sharp_sparse_envelope`）。两式在 `PressureEnvelope`。
 
 ### 2.4 Navier–Stokes 频箱
 
-Walsh 掩码平均与 Farey 分数分离（`Spectrum`）；实际 Fourier 功率的平方展开、有限概率分布的总变差与重加权（`Laws`）；实际相位测量的 32 箱尾界与滤波系数下界 0.958（`PhaseWindow`）。该结论要求随输入增长的频箱分辨率。
+Walsh 掩码平均与 Farey 分数分离（`Spectrum`）；实际 Fourier 功率的平方展开、有限概率分布的总变差与重加权（`Laws`）；实际相位测量的 32 箱尾界与滤波系数下界 0.958（`PhaseWindow`）。该结论要求随输入增长的频箱分辨率。以比例 `s` 把 fallback 律混入目标律后，与目标律的总变差恰为 `s` 乘以 fallback 律与目标律的总变差（`fallback_tv_exact`）。只报告探测器的输出标签时，总变差不超过原来的总变差（`pushLaw_tv`）。归一化后两个律的总变差不超过未归一化的 `L1` 误差除以归一化前第一个律的总质量（`normalization_tv`）。三式在 `SpectralTV`。
 
 ### 2.5 单遍延时读出与串行链路
 
@@ -63,11 +63,17 @@ Walsh 掩码平均与 Farey 分数分离（`Spectrum`）；实际 Fourier 功率
 
 ### 2.6 双壁剪切冲量
 
-在半格反弹的有限行递推上，两壁累计冲量等于总动量损失，对全部步数成立（`Shear`、`Faces`、`Impulse`）。对全部步数有 `|I(t) − F(t)/r| ≤ 20A`。当 `t = H²`、`H ≥ 65536m²` 时，固定绝对误差 `A/100` 的实际读数可解阶；另得到固定容差 `21A` 的双向版本（`WallReadout`）。已知阶时，单模公式 `F = A[1 − λ^(H²)]/sin(π/(2H))` 给出解。半格正弦模与三点模板的特征值在 `Modes`。
+在半格反弹的有限行递推上，两壁累计冲量等于总动量损失，对全部步数成立（`Shear`、`Faces`、`Impulse`）。对全部步数有 `|I(t) − F(t)/r| ≤ 20A`。当 `t = H²`、`H ≥ 65536m²` 时，固定绝对误差 `A/100` 的实际读数可解阶；另得到固定容差 `21A` 的双向版本（`WallReadout`）。已知阶时，单模公式 `F = A[1 − λ^(H²)]/sin(π/(2H))` 给出解。半格正弦模与三点模板的特征值在 `Modes`。`NinePopulationShear` 对壁面附近的一个横向行取矩。平衡行的质量为 `w`、动量为 `w·u`；迁移后的行在无来源处取反弹后的平衡行，其动量为 `w` 乘以 ghost 速度（`streamed_row`）。对全部九个迁移后人口，总质量为 1、左右两列质量相等、动量为 `(g↓ + 4u + g↑)/6`（`nine_population_step`）；单壁反弹传递的动量为 `u/3`（`bounce_transfer`）。半格正弦在中点不小于 `1/2`，所以带已知增益 `gain` 的读数在原误差不超过 `δ` 时，换算后的误差不超过 `2δ·|gain|`（`midpoint_sine`、`rounded_mode_word`）。
 
 ### 2.7 Carleman 重标的成本下界
 
-对正归一化参数 `b`、`s`，所需成本平方下界 `max(1, bs)²[1 + (R/s)²]` 在 `s = 1/b` 处为 `1 + (bR)²`。在 `R_k² = kR²` 的重复砖条件下，成本至少按 `√k` 增长（`Scaling`）。
+对正归一化参数 `b`、`s`，所需成本平方下界 `max(1, bs)²[1 + (R/s)²]` 在 `s = 1/b` 处为 `1 + (bR)²`。在 `R_k² = kR²` 的重复砖条件下，成本至少按 `√k` 增长（`Scaling`）。`CarlemanJoint` 在同一组参数下给出重复砖的联合成功率。质量定义为平方和，张量积的质量是原质量的平方，`k` 份重复的质量是 `k` 倍（`tensor_mass`、`repeat_mass`）；联合成功率等于条件成功率与输入质量占比之积（`joint_from_conditional`）。在耦合 `s·b ≤ α`、`t ≥ 1` 下，`k` 份重复砖的平方逆联合幅至少为 `k(bG)²/U`（`inverse_joint_repeat_lower`）；在 `s = 1` 时至多为 `k·α^(2t)·(G + G²)/U`（`inverse_joint_repeat_upper`）。
+
+### 2.8 壁面告警的极小极大界
+
+`WallMinimax` 把壁面编码成一张公开的支撑映射：每个地址至多属于一条条带，地址上的字在静止与驱动两种状态下各取一个值（`WallWords`）。若量化在一条条带的每个地址上都抹掉了变化，这条条带的读出与静止壁完全相同（`erased_strip_reads_as_rest`）。对响应超过 `2ε` 的条带，只要有一个驱动字不等于静止字的见证地址，在该地址读一个字就能判定候选标记是否为这条条带（`mark_word_test`）；响应超过 `2ε` 时，误差不超过 `ε` 的估计必然超过 `ε`（`detectable_estimate_alarms`）。
+
+下界针对每次运行至多检查 `q` 个站点的算法，并要求漏检的条带给出与静止记录相同的判决。若每条被标记条带的告警概率至少为 `s`，静止时不告警的概率也至少为 `s`，则 `(2N − q)·s ≤ N`，其中 `N` 是站点数（`minimax_upper`）；因此成功率 `2/3` 要求 `N ≤ 2q`（`half_budget`）。没有响应超过阈值时输出 `ε` 满足容差（`common_estimate`）。与条带无关的同一输出不能以 `2/3` 的概率同时落在相距超过 `2ε` 的两个响应的 `ε` 邻域内（`indistinguishable_responses`）。均匀的 `q` 元子集以 `h = q/N` 命中每个活动站点；取 `b = (1 − h)/(2 − h)` 时，`1 − b` 与 `h + (1 − h)·b` 都等于 `1/(2 − h)`（`balanced_decision`）。四站点时 `4/(2·4 − 1) = 4/7`、`4/(2·4 − 2) = 2/3`；`b = 1/5` 时两类成功率都是 `4/5`，而任意 `b` 下两者的最小值不超过 `4/5`（`four_site_balance`）。
 
 ## 3. 不在 Lean 内的结论
 
@@ -103,3 +109,7 @@ Peng 等人在独立的 Coq/SQIR 工具链中验证了 Shor 分解程序，并�
 - `WallFluxQuantumWeightConstruction`（5 个模块）：可逆 XOR 读入公开地址后测量缓存的均匀认证，含 `WallFlux{,Certificate,Coherent,Query,Weak}` 五种形式；正确性与两条下界共用同一合法输出谓词。
 
 `verification/QuantumFluidAdvantageTests/QcfdStageAxiomAudit.lean` 只保留本线 Mhd 单元的三条声明；其余声明与其 import 仍留在源仓，供科学计算主线使用。`AxiomAudit.lean` 的审计前缀另加 `QuantumAlgorithmOpenQuestion`、`PaidBoundCompression`、`D2Q9`、`Geometry`，以覆盖这批模块实际使用的声明命名空间。
+
+## DraftFlow 的五个补充模块（2026-12-10）
+
+来源提交 `82a62b817fb5043bbf5d3415c193b5b90edc3029`，五个文件与来源逐字节相同，见 [NOTICE](../NOTICE) 第 4 条。`PressureEnvelope` 并入 2.3 节，`SpectralTV` 并入 2.4 节，`NinePopulationShear` 并入 2.6 节，`CarlemanJoint` 并入 2.7 节，`WallMinimax` 见 2.8 节。严格消费者 `AxiomAudit.lean` 增加这五个模块的导入，编译期审计随之覆盖它们。文件内的注释用 S1 到 S13 指代研究线补充材料的编号，这些材料不在本仓。

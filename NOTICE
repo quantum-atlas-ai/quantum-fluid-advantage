@@ -61,3 +61,17 @@ unchanged.
    - the QuantumFluidAdvantage library target now uses the source repository's
      Lean options (autoImplicit = false); warningAsError remains enabled for
      DraftFlow and all strict consumers.
+
+4. Five further DraftFlow modules.
+
+   Source: commit 82a62b817fb5043bbf5d3415c193b5b90edc3029 of the quantum fluid
+   advantage research archive, directory draft-end-to-end/formal/DraftFlow/.
+
+   Scope: CarlemanJoint.lean, NinePopulationShear.lean, PressureEnvelope.lean,
+   SpectralTV.lean and WallMinimax.lean.
+
+   Changes: none in the five files; they are byte-identical to their source.
+   verification/QuantumFluidAdvantageTests/AxiomAudit.lean imports the five
+   modules so that the compile-time axiom audit covers them. Their doc comments
+   cite the supplementary notes of the research line by its working labels
+   (S1 to S13); those notes are not part of this repository.

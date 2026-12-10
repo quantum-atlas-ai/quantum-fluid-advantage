@@ -39,11 +39,12 @@
 | --- | --- |
 | 三步 D2Q9 的涡旋间距 | `Lattice`、`Tiles`、`Vortex`、`VortexCertificate`、`PhysicalSpacing`、`Period`、`VortexReadout`、`MixedBorn`、`Amplification`、`CappedReadout`、`KnownLag`、`EndToEnd` |
 | 可压缩 Euler 剪切输运 | `Transport`、`Reduction` |
-| 双族混频压力 | `Acoustic`、`PressureWindow`、`SumFrequency` |
-| Navier–Stokes 频箱 | `Spectrum`、`Laws`、`PhaseWindow` |
+| 双族混频压力 | `Acoustic`、`PressureWindow`、`SumFrequency`、`PressureEnvelope` |
+| Navier–Stokes 频箱 | `Spectrum`、`Laws`、`PhaseWindow`、`SpectralTV` |
 | 单遍延时读出与串行链路 | `Stream`、`DelayedCorrelation` |
-| 双壁剪切冲量 | `Shear`、`Modes`、`Faces`、`Impulse`、`WallReadout` |
-| Carleman 重标的成本下界 | `Scaling` |
+| 双壁剪切冲量 | `Shear`、`Modes`、`Faces`、`Impulse`、`WallReadout`、`NinePopulationShear` |
+| Carleman 重标的成本下界 | `Scaling`、`CarlemanJoint` |
+| 壁面告警的极小极大界 | `WallMinimax` |
 | 各组共用的模幂命中计数与倒数舍入解码 | `Scalar` |
 
 各模块已核验的结论、尚未形式化的部分和外部引用见[形式化笔记](docs/formalization.md)。
