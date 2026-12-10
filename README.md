@@ -13,7 +13,7 @@
 
 ### 库 `QuantumFluidAdvantage`
 
-面向模型的界，只依赖 Mathlib。
+面向模型的界。绝大多数模块只依赖 Mathlib；`ClebschComputableGauge`、`NonlinearQuantumFluidFramework/ChannelObstruction` 和 `QLSCMResidualConvergence/SplittingCounterexamplesAndConvergence` 另外引入公开 Qatlib。
 
 | 主题 | 模块 | 已形式化的结果 |
 | --- | --- | --- |
@@ -30,6 +30,7 @@
 | 熵格子 Boltzmann | `QuantumFluidAdvantage.EntropicLBM` | 精确公分母坐标下的流密度带界与 Round3 证书 |
 | MHD 向量预条件 | `QuantumFluidAdvantage.MhdVectorQuantumPreconditioning` | 局部逆与非谐读出的 Round3 算术证书 |
 | 壁面通量量子权重构造 | `QuantumFluidAdvantage.WallFluxQuantumWeightConstruction` | 可逆 XOR 读入后测量缓存的均匀认证、相干与弱形式证书 |
+| QLSCM 残差界与收敛代价 | `QuantumFluidAdvantage.QLSCMResidualConvergence` | 四元数代数与 Hopf 自旋映射、正交 Pythagorean 分解，球面平移的弦长恒等式、自旋协方差强制性与 Nyquist 零模分类，可验的有理后验界，以及分裂 QLSCM 算法的五种失效模式与修正后未分裂求解器的结论 |
 
 ### 库 `DraftFlow`
 

@@ -113,3 +113,14 @@ Peng 等人在独立的 Coq/SQIR 工具链中验证了 Shor 分解程序，并�
 ## DraftFlow 的五个补充模块（2026-12-10）
 
 来源提交 `82a62b817fb5043bbf5d3415c193b5b90edc3029`，五个文件与来源逐字节相同，见 [NOTICE](../NOTICE) 第 4 条。`PressureEnvelope` 并入 2.3 节，`SpectralTV` 并入 2.4 节，`NinePopulationShear` 并入 2.6 节，`CarlemanJoint` 并入 2.7 节，`WallMinimax` 见 2.8 节。严格消费者 `AxiomAudit.lean` 增加这五个模块的导入，编译期审计随之覆盖它们。文件内的注释用 S1 到 S13 指代研究线补充材料的编号，这些材料不在本仓。
+
+## QLSCM 残差界与收敛代价单元（2026-12-10）
+
+来源提交 `64d8ae580f4649bacbde36f965dcc9f18db15dcf`，是源仓 main 分支的一个快照，没有在源仓做构建核对，本仓 CI 是它的构建检查。导出只改模块路径与命名空间前缀，声明命名空间 `QuantumAlgorithm.QLSCMResidualConvergence` 保持不变。四个模块：
+
+- `QuaternionicCovariantDecomposition`：`ℝ` 上的显式 Hamilton 四元数代数 `Quat`、共轭、欧氏内积与范数平方的乘法性；`S^3 → S^2` 的 Hopf 自旋映射及其在左、右 `U(1)` 变换下的行为；Hopf 商的换位子与横向距离恒等式；正交标架下协变导数的精确重建；逐点与有限网格 `L^2_h` 的正交 Pythagorean 分解；离散前向差分的弦 Leibniz 恒等式与径向缺陷。
+- `SphereCoercivityAndResidualBounds`：`S^2` 上球面平移的弦长恒等式与不等式；闭式三角函数参考提升的 `3×3` 自旋协方差强制性，以及多项式投影场在 `N = 8` 上的有理 Sylvester 子式证书；8 个二进制 Nyquist 模中 1 个真实规范零模与 7 个寄生棋盘模的分类；以残差、离散误差与舍入误差表示的速度 `L^2_h` 与自旋 `H^1_h` 后验界，并有 `APosterioriCertificate`、`RationalSpinCovMatrix3`、`RationalQLSCMCertificate` 中的有理证书。
+- `SplittingCounterexamplesAndConvergence`：分裂 QLSCM 算法的失效模式——共轭符号缺陷、步长根号内的 breakdown、左右规范投影的能量耗散、精确驻点处固有的 `O((Δτ)^2)` 算子分裂漂移——以及修正后未分裂求解器的结论和 `QLSCMComplexityBudget` 中的复杂度预算。这是本单元中唯一引入公开 Qatlib 的库模块。
+- `QLSCMResidualConvergence`：以上三个模块的根导入模块。
+
+文件头按目标 `G1` 到 `G4` 说明各自范围，并引用论文稿与补充材料的公式编号；这些材料不在本仓。严格消费者 `QLSCMResidualConvergenceRegression` 使用这些声明。`AxiomAudit.lean` 的审计前缀另加 `QuantumAlgorithm.QLSCMResidualConvergence`，以覆盖本单元的声明命名空间。

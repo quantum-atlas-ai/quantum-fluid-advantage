@@ -47,6 +47,7 @@ run_cmd
   let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
   let prefixes : List Lean.Name :=
     [`QuantumFluidAdvantage, `DraftFlow, `NSHamLiftCentralLeibniz,
+     `QuantumAlgorithm.QLSCMResidualConvergence,
      `QuantumAlgorithmOpenQuestion, `PaidBoundCompression, `D2Q9, `Geometry]
   let mut audited : Nat := 0
   for (name, info) in env.constants.toList do

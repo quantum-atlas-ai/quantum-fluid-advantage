@@ -13,7 +13,7 @@ Lean 4 formalizations for the quantum fluid advantage research line: query-compl
 
 ### Library `QuantumFluidAdvantage`
 
-Model-facing bounds. It depends on Mathlib only.
+Model-facing bounds. Most modules depend on Mathlib only; `ClebschComputableGauge`, `NonlinearQuantumFluidFramework/ChannelObstruction` and `QLSCMResidualConvergence/SplittingCounterexamplesAndConvergence` also import the public Qatlib.
 
 | Topic | Module | Formalized results |
 | --- | --- | --- |
@@ -30,6 +30,7 @@ Model-facing bounds. It depends on Mathlib only.
 | EntropicLBM | `QuantumFluidAdvantage.EntropicLBM` | Streamed density-band bounds in exact common-denominator coordinates and round-3 certificates |
 | MhdVectorQuantumPreconditioning | `QuantumFluidAdvantage.MhdVectorQuantumPreconditioning` | Round-3 arithmetic certificates for the local inverse and the nonharmonic readout |
 | WallFluxQuantumWeightConstruction | `QuantumFluidAdvantage.WallFluxQuantumWeightConstruction` | Uniform certification after a reversible XOR read and cache measurement, with coherent and weak forms |
+| Residual bounds and convergence costs for QLSCM | `QuantumFluidAdvantage.QLSCMResidualConvergence` | Quaternion algebra and the Hopf spin map, the orthogonal Pythagorean decomposition, the sphere-translation chord identity, spin-covariance coercivity and the Nyquist zero-mode classification, verifiable rational a posteriori bounds, and five failure modes of the split QLSCM algorithm with the corrected unsplit solver |
 
 ### Library `DraftFlow`
 
