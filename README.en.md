@@ -39,11 +39,12 @@ End-to-end reductions from fluid observables to order finding. Only `MixedBorn` 
 | --- | --- |
 | Vortex spacing after three steps of D2Q9 | `Lattice`, `Tiles`, `Vortex`, `VortexCertificate`, `PhysicalSpacing`, `Period`, `VortexReadout`, `MixedBorn`, `Amplification`, `CappedReadout`, `KnownLag`, `EndToEnd` |
 | Transport of a compressible Euler shear | `Transport`, `Reduction` |
-| Mixed-frequency pressure from two families | `Acoustic`, `PressureWindow`, `SumFrequency` |
-| Navier–Stokes frequency bins | `Spectrum`, `Laws`, `PhaseWindow` |
+| Mixed-frequency pressure from two families | `Acoustic`, `PressureWindow`, `SumFrequency`, `PressureEnvelope` |
+| Navier–Stokes frequency bins | `Spectrum`, `Laws`, `PhaseWindow`, `SpectralTV` |
 | One-pass delayed readout over a serial link | `Stream`, `DelayedCorrelation` |
-| Impulse from two bounding walls under shear | `Shear`, `Modes`, `Faces`, `Impulse`, `WallReadout` |
-| Cost lower bound for Carleman rescaling | `Scaling` |
+| Impulse from two bounding walls under shear | `Shear`, `Modes`, `Faces`, `Impulse`, `WallReadout`, `NinePopulationShear` |
+| Cost lower bound for Carleman rescaling | `Scaling`, `CarlemanJoint` |
+| Minimax bound for wall alarms | `WallMinimax` |
 | Shared order-finding readout: modular-exponent hit counts and reciprocal rounding | `Scalar` |
 
 The [formalization note](docs/formalization.md) lists what each module verifies, what is not formalized, and external references.

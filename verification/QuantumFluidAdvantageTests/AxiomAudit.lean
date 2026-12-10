@@ -2,6 +2,7 @@ import QuantumFluidAdvantage
 import DraftFlow.Acoustic
 import DraftFlow.Amplification
 import DraftFlow.CappedReadout
+import DraftFlow.CarlemanJoint
 import DraftFlow.DelayedCorrelation
 import DraftFlow.EndToEnd
 import DraftFlow.Faces
@@ -11,14 +12,17 @@ import DraftFlow.Lattice
 import DraftFlow.Laws
 import DraftFlow.MixedBorn
 import DraftFlow.Modes
+import DraftFlow.NinePopulationShear
 import DraftFlow.Period
 import DraftFlow.PhaseWindow
 import DraftFlow.PhysicalSpacing
+import DraftFlow.PressureEnvelope
 import DraftFlow.PressureWindow
 import DraftFlow.Reduction
 import DraftFlow.Scalar
 import DraftFlow.Scaling
 import DraftFlow.Shear
+import DraftFlow.SpectralTV
 import DraftFlow.Spectrum
 import DraftFlow.Stream
 import DraftFlow.SumFrequency
@@ -27,6 +31,7 @@ import DraftFlow.Transport
 import DraftFlow.Vortex
 import DraftFlow.VortexCertificate
 import DraftFlow.VortexReadout
+import DraftFlow.WallMinimax
 import DraftFlow.WallReadout
 import Lean.Util.CollectAxioms
 
