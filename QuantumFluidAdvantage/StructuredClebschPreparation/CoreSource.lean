@@ -20,7 +20,7 @@ the correctness of interval arithmetic, full source cubature, or a Poisson solve
 
 set_option autoImplicit false
 
-namespace QuantumAlgorithmOpenQuestion.StructuredClebschPreparation.CoreSource
+namespace QuantumFluidAdvantage.StructuredClebschPreparation.CoreSource
 
 noncomputable def stableE : ℝ → ℝ :=
   Function.update (fun z => (1 - Real.exp (-z)) / z) 0 1
@@ -119,4 +119,4 @@ theorem continuousAt_regularCoreSource_axis
   unfold radialSquare at *
   fun_prop (disch := norm_num [hsigma])
 
-end QuantumAlgorithmOpenQuestion.StructuredClebschPreparation.CoreSource
+end QuantumFluidAdvantage.StructuredClebschPreparation.CoreSource

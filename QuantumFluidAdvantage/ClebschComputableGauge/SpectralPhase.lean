@@ -15,7 +15,7 @@ and do not construct a reference frame from an arbitrary spin input.
 set_option autoImplicit false
 noncomputable section
 open scoped Quaternion ContDiff
-namespace QuantumAlgorithmOpenQuestion.OpenQuestions.ClebschComputableGauge
+namespace QuantumFluidAdvantage.ClebschComputableGauge
 
 def modeWeight {N : ℕ} (k : Fin (N+1)) : ℝ := if k.val=0 then 1 else 2
 
@@ -88,4 +88,4 @@ theorem contDiff_spectralLift (N : ℕ) (c : Fin (N+1) → ℝ) (r : QuaternionF
     (hr : ContDiff ℝ ∞ r) : ContDiff ℝ ∞ (spectralLift N c r) :=
   (contDiff_phase.comp (contDiff_spectralPhase N c)).mul hr
 
-end QuantumAlgorithmOpenQuestion.OpenQuestions.ClebschComputableGauge
+end QuantumFluidAdvantage.ClebschComputableGauge

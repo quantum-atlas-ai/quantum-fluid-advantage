@@ -48,7 +48,7 @@ run_cmd
   let prefixes : List Lean.Name :=
     [`QuantumFluidAdvantage, `DraftFlow, `NSHamLiftCentralLeibniz,
      `QuantumAlgorithm.QLSCMResidualConvergence,
-     `QuantumAlgorithmOpenQuestion, `PaidBoundCompression, `D2Q9, `Geometry]
+     `PaidBoundCompression, `D2Q9, `Geometry]
   let mut audited : Nat := 0
   for (name, info) in env.constants.toList do
     if prefixes.any (·.isPrefixOf name) then

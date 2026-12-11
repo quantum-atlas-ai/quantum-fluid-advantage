@@ -13,7 +13,7 @@ coverage, numerical verification, search termination or the physical endpoint.
 -/
 
 set_option autoImplicit false
-namespace QuantumAlgorithmOpenQuestion.StructuredClebschPreparation.NativeSeparation
+namespace QuantumFluidAdvantage.StructuredClebschPreparation.NativeSeparation
 open Polynomial
 
 noncomputable def spectralPolynomial : ℤ[X] := 2*X^4-4*X^3+5*X^2-4*X+2
@@ -181,4 +181,4 @@ theorem nativeGenerator_eigenvalue_separation (z : ℂ)
     linear_combination (norm := ring_nf) hm + z^2*sqrtTwoC_sq/2
   exact spectral_separation z hp q hq
 
-end QuantumAlgorithmOpenQuestion.StructuredClebschPreparation.NativeSeparation
+end QuantumFluidAdvantage.StructuredClebschPreparation.NativeSeparation

@@ -108,7 +108,7 @@ Peng 等人在独立的 Coq/SQIR 工具链中验证了 Shor 分解程序，并�
 - `MhdVectorQuantumPreconditioning`（2 个模块）：局部逆与非谐读出的 Round3 算术证书；三条声明 `calibrated_bit_sum`、`transverse_response`、`local_inverse_obstruction` 同时在 `QcfdStageAxiomAudit` 中逐条核对公理闭包。
 - `WallFluxQuantumWeightConstruction`（5 个模块）：可逆 XOR 读入公开地址后测量缓存的均匀认证，含 `WallFlux{,Certificate,Coherent,Query,Weak}` 五种形式；正确性与两条下界共用同一合法输出谓词。
 
-`verification/QuantumFluidAdvantageTests/QcfdStageAxiomAudit.lean` 只保留本线 Mhd 单元的三条声明；其余声明与其 import 仍留在源仓，供科学计算主线使用。`AxiomAudit.lean` 的审计前缀另加 `QuantumAlgorithmOpenQuestion`、`PaidBoundCompression`、`D2Q9`、`Geometry`，以覆盖这批模块实际使用的声明命名空间。
+`verification/QuantumFluidAdvantageTests/QcfdStageAxiomAudit.lean` 只收录本线 Mhd 单元的三条声明。`AxiomAudit.lean` 的审计前缀另加 `PaidBoundCompression`、`D2Q9`、`Geometry`，以覆盖这批模块实际使用的声明命名空间；`ClebschComputableGauge` 与 `StructuredClebschPreparation` 的声明位于 `QuantumFluidAdvantage` 之下，由首个前缀覆盖。
 
 ## DraftFlow 的五个补充模块（2026-12-10）
 
