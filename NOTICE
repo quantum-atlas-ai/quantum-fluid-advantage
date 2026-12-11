@@ -98,3 +98,17 @@ unchanged.
    - verification/QuantumFluidAdvantageTests/AxiomAudit.lean additionally audits
      the declaration namespace QuantumAlgorithm.QLSCMResidualConvergence;
    - the two root aggregate files list the new modules.
+
+Namespace cleanup (2026-12-11):
+- The declaration namespaces
+  QuantumAlgorithmOpenQuestion.OpenQuestions.ClebschComputableGauge and
+  QuantumAlgorithmOpenQuestion.StructuredClebschPreparation (with its CoreSource
+  and NativeSeparation sub-namespaces) became
+  QuantumFluidAdvantage.ClebschComputableGauge and
+  QuantumFluidAdvantage.StructuredClebschPreparation. The former root was the
+  name of a former package of the source repository. The three strict
+  consumers that open these namespaces and the prefix list of the axiom audit
+  follow the rename.
+- docs/formalization.md no longer describes what stayed in the source
+  repository.
+No proof and no statement was changed.

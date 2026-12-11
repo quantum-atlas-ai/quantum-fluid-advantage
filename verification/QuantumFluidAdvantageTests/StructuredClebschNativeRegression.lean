@@ -3,7 +3,7 @@ import QuantumFluidAdvantage.StructuredClebschPreparation.NativeSeparation
 
 set_option autoImplicit false
 namespace QuantumFluidAdvantageTests.StructuredClebschNative
-open QuantumAlgorithmOpenQuestion.StructuredClebschPreparation
+open QuantumFluidAdvantage.StructuredClebschPreparation
 
 -- Independent literal matrices: no abstract gate, eigenvalue or density premise.
 private noncomputable def hGate : Matrix (Fin 2) (Fin 2) ℂ :=

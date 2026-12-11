@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 set_option autoImplicit false
 
 namespace QuantumFluidAdvantageTests.StructuredClebschCore
-open QuantumAlgorithmOpenQuestion.StructuredClebschPreparation.CoreSource
+open QuantumFluidAdvantage.StructuredClebschPreparation.CoreSource
 
 -- The independent expected expression retains the literal physical f and
 -- q=1-f rather than assuming the implementation's scaled-E representation.

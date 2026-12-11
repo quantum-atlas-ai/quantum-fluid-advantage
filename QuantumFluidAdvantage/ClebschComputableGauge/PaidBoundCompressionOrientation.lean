@@ -6,7 +6,7 @@ open Qatlib.Concepts.EffectiveGauge.RationalFlow
 open Qatlib.Concepts.EffectiveGauge.RawMachine
 set_option autoImplicit false
 open Turing
-namespace QuantumAlgorithmOpenQuestion.OpenQuestions.ClebschComputableGauge
+namespace QuantumFluidAdvantage.ClebschComputableGauge
 open Qatlib.Concepts.BitWordCompiler
 open Qatlib.Concepts.FinitePrecision.ComputableInput.Arithmetic.SignedNatMachine
 open CanonicalCodec.TM
@@ -66,4 +66,4 @@ theorem drain_compare_call (swap second : Bool) (fields : Fin 4 → CanonicalCod
     | _ => rfl
 
 end PaidBoundCompression.Machine
-end QuantumAlgorithmOpenQuestion.OpenQuestions.ClebschComputableGauge
+end QuantumFluidAdvantage.ClebschComputableGauge

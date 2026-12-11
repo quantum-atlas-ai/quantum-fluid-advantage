@@ -11,7 +11,7 @@ open Qatlib.Concepts.EffectiveGauge.TorusFourier
 open Qatlib.Concepts.EffectiveGauge.SpectralH1
 open Qatlib.Concepts.EffectiveGauge.CodedFloor
 open Qatlib.Concepts.EffectiveGauge.RawMachine
-open QuantumAlgorithmOpenQuestion.OpenQuestions.ClebschComputableGauge
+open QuantumFluidAdvantage.ClebschComputableGauge
 
 /-!
 Independent literal contracts for the native model, derivative law, initial
@@ -2959,7 +2959,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric
 open scoped ContDiff Quaternion
-namespace QuantumAlgorithmOpenQuestion.OpenQuestions.ClebschComputableGauge
+namespace QuantumFluidAdvantage.ClebschComputableGauge
 
 -- Original all-multiindex source promises and physical support geometry.
 -- This consumer requests a rational UNIT address, hence targets the actual
@@ -3022,13 +3022,13 @@ example : connectionSampleExecution (fun _ _ => some (⟨1,0,0,0⟩ : Quaternion
   funext j
   fin_cases j <;> rfl
 
-end QuantumAlgorithmOpenQuestion.OpenQuestions.ClebschComputableGauge
+end QuantumFluidAdvantage.ClebschComputableGauge
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric
 open scoped ContDiff Quaternion
-namespace QuantumAlgorithmOpenQuestion.OpenQuestions.ClebschComputableGauge
+namespace QuantumFluidAdvantage.ClebschComputableGauge
 
 -- Full literal original-source promises and physical closed-ball geometry.
 -- Output is the actual mean-zero Poisson phase at all rational unit addresses.
@@ -3097,13 +3097,13 @@ example : ‖(1 : ℂ)*2/(physicalPeriod : ℂ)-(1 : ℂ)*1/(physicalPeriod : �
   norm_num at h ⊢
   exact h
 
-end QuantumAlgorithmOpenQuestion.OpenQuestions.ClebschComputableGauge
+end QuantumFluidAdvantage.ClebschComputableGauge
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric
 open scoped ContDiff Quaternion
-namespace QuantumAlgorithmOpenQuestion.OpenQuestions.ClebschComputableGauge
+namespace QuantumFluidAdvantage.ClebschComputableGauge
 
 -- Original all-multiindex source promises, physical support ball/gap,
 -- automatic state and actual gauge values at all rational PHYSICAL X.
@@ -3595,7 +3595,7 @@ example (a : FloorComplexCode) : floorComplexCodeValue
 #eval floorRationalCodeValue (floorCutoffCodeAt (floorCutoffCodeRow 2) 4) == 1
 #eval floorRationalCodeValue (floorCutoffCodeAt (floorCutoffCodeRow 2) 5) == 0
 
-end QuantumAlgorithmOpenQuestion.OpenQuestions.ClebschComputableGauge
+end QuantumFluidAdvantage.ClebschComputableGauge
 
 set_option autoImplicit false
 open scoped ContDiff

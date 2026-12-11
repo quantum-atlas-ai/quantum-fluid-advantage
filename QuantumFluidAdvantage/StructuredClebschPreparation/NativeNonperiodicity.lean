@@ -21,7 +21,7 @@ resultant separation bound, the quantitative compiler, or physical SCWF error.
 -/
 
 set_option autoImplicit false
-namespace QuantumAlgorithmOpenQuestion.StructuredClebschPreparation
+namespace QuantumFluidAdvantage.StructuredClebschPreparation
 
 noncomputable def sqrtTwoC : ℂ := (Real.sqrt 2 : ℝ)
 
@@ -240,4 +240,4 @@ theorem nativeGenerator_eigenvalue_no_root_of_unity (z : ℂ)
     linear_combination (norm := ring_nf) hm + z^2*sqrtTwoC_sq/2
   exact nativeEigenPolynomial_no_root_of_unity z hp n hn
 
-end QuantumAlgorithmOpenQuestion.StructuredClebschPreparation
+end QuantumFluidAdvantage.StructuredClebschPreparation
